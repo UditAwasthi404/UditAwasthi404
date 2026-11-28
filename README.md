@@ -131,9 +131,20 @@ pnpm test
 ### GitHub Pages
 
 1. Repo **Settings → Pages → Source: GitHub Actions**
-2. Optional secret **`GH_PAT`**: classic PAT with `read:user` if public contribution counts are hidden (otherwise `GITHUB_TOKEN` is used; failures fall back to the committed fixture)
-3. Run **Actions → Update 3D Profile → Run workflow**
-4. After the first green run, the orphan `assets` branch holds `hero-3d.webp`, `telemetry-hud.svg`, and `stack-matrix.svg`
+2. Install the workflow (needs a token with the `workflow` scope):
+
+```bash
+gh auth refresh -h github.com -s repo,workflow
+mkdir -p .github/workflows
+cp docs/update-3d-profile.yml .github/workflows/update-3d-profile.yml
+git add .github/workflows/update-3d-profile.yml
+git commit -m "ci: enable Obsidian Spatial OS profile pipeline"
+git push
+```
+
+3. Optional secret **`GH_PAT`**: classic PAT with `read:user` if public contribution counts are hidden (otherwise `GITHUB_TOKEN` is used; failures fall back to the committed fixture)
+4. Run **Actions → Update 3D Profile → Run workflow**
+5. After the first green run, the orphan `assets` branch holds `hero-3d.webp`, `telemetry-hud.svg`, and `stack-matrix.svg`
 
 ### Deep links
 
