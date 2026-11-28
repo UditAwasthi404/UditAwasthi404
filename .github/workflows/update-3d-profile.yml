@@ -23,7 +23,7 @@ permissions:
 jobs:
   build-and-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -47,7 +47,15 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
 
       - name: Install dependencies
+        env:
+          CI: true
         run: pnpm install --frozen-lockfile
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Typecheck
+        run: pnpm typecheck
 
       - name: Cache Playwright browsers
         uses: actions/cache@v4
@@ -81,6 +89,7 @@ jobs:
 
       - name: Capture WebGL loop
         env:
+          # SwiftShader is CPU-bound; 250k keeps look dense within the job budget.
           CAPTURE_COUNT: "250000"
           VITE_BASE_PATH: /UditAwasthi404/
         run: pnpm --filter pipeline capture-webgl
@@ -93,8 +102,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
+          if [ ! -d dist-assets ] || [ -z "$(ls -A dist-assets 2>/dev/null)" ]; then
+            echo "dist-assets missing — nothing to publish"
+            exit 1
+          fi
+
           HASH_FILE=$(mktemp)
-          find dist-assets -type f | sort | xargs sha256sum > "$HASH_FILE"
+          find dist-assets -type f | sort | xargs -r sha256sum > "$HASH_FILE"
           NEW_HASH=$(sha256sum "$HASH_FILE" | awk '{print $1}')
 
           git fetch origin assets --depth=1 2>/dev/null || true
