@@ -1,0 +1,22 @@
+{
+  "name": "uditawasthi404-spatial-profile",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Obsidian Spatial OS — 3D interactive GitHub profile with dual-target WebGL + CI render pipeline",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/**\" build",
+    "dev": "pnpm --filter scene dev",
+    "fetch:mock": "pnpm --filter pipeline fetch-telemetry -- --mock",
+    "fetch": "pnpm --filter pipeline fetch-telemetry",
+    "capture": "pnpm --filter pipeline capture-webgl",
+    "svgs": "pnpm --filter pipeline generate-svgs",
+    "pipeline": "pnpm fetch:mock && pnpm --filter scene build && pnpm capture && pnpm svgs",
+    "test": "pnpm --filter pipeline test",
+    "typecheck": "pnpm -r --filter \"./packages/**\" typecheck"
+  },
+  "license": "MIT"
+}

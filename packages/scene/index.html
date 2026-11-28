@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Udit Awasthi — Obsidian Spatial OS</title>
+    <meta
+      name="description"
+      content="Interactive 1,000,000-particle WebGL2 GitHub profile world by Udit Awasthi."
+    />
+    <meta property="og:title" content="Udit Awasthi — Obsidian Spatial OS" />
+    <meta
+      property="og:description"
+      content="GPU-instanced spatial profile — curl-noise filaments, contribution skyline, repo beacons."
+    />
+    <meta property="og:image" content="./og-poster.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <style>
+      @font-face {
+        font-family: "JetBrains Mono";
+        font-style: normal;
+        font-weight: 400 700;
+        font-display: swap;
+        src: url("https://cdn.jsdelivr.net/gh/JetBrains/JetBrainsMono@2.304/fonts/webfonts/JetBrainsMono-Regular.woff2")
+          format("woff2");
+      }
+
+      :root {
+        --void: #050507;
+        --glass: rgba(12, 12, 16, 0.72);
+        --hairline: rgba(255, 255, 255, 0.08);
+        --silver: #e4e4e7;
+        --muted: #71717a;
+        --cyan: #38bdf8;
+        --indigo: #818cf8;
+        --mono: "JetBrains Mono", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+          monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--void);
+        color: var(--silver);
+        font-family: var(--mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      #app {
+        position: fixed;
+        inset: 0;
+      }
+
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      #fallback {
+        display: none;
+        position: fixed;
+        inset: 0;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        background:
+          radial-gradient(ellipse at 50% 20%, rgba(56, 189, 248, 0.08), transparent 55%),
+          var(--void);
+      }
+
+      #fallback.visible {
+        display: flex;
+      }
+
+      .fallback-card {
+        max-width: 560px;
+        width: 100%;
+        padding: 1.5rem 1.75rem;
+        background: var(--glass);
+        border: 1px solid var(--hairline);
+        backdrop-filter: blur(14px);
+        border-radius: 12px;
+      }
+
+      .fallback-card h1 {
+        margin: 0 0 0.5rem;
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      .fallback-card p {
+        margin: 0 0 1rem;
+        color: var(--muted);
+        font-size: 0.85rem;
+        line-height: 1.55;
+      }
+
+      .fallback-card a {
+        color: var(--cyan);
+        text-decoration: none;
+      }
+
+      .fallback-card a:hover {
+        color: var(--indigo);
+      }
+
+      .fallback-poster {
+        width: 100%;
+        border-radius: 8px;
+        border: 1px solid var(--hairline);
+        margin-bottom: 1rem;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app" aria-hidden="true"></div>
+    <div id="hud-root"></div>
+    <main id="a11y" class="sr-only" tabindex="0">
+      <h1>Udit Awasthi — Obsidian Spatial OS</h1>
+      <p>
+        Interactive WebGL2 GitHub profile. Use keys 1 through 4 to switch camera presets.
+        Press Escape to return to overview.
+      </p>
+      <ul id="a11y-stats"></ul>
+      <nav>
+        <a href="https://github.com/UditAwasthi404">GitHub</a>
+        <a href="https://portfolio-uditawasthis-projects.vercel.app">Portfolio</a>
+        <a href="https://www.linkedin.com/in/udit-awasthi-2b546a380">LinkedIn</a>
+      </nav>
+    </main>
+    <div id="fallback" role="alert">
+      <div class="fallback-card">
+        <img
+          class="fallback-poster"
+          src="./og-poster.png"
+          alt="Obsidian Spatial OS poster"
+          width="1200"
+          height="640"
+        />
+        <h1>WebGL2 unavailable</h1>
+        <p>
+          This device cannot create a WebGL2 context. Open the static profile README or try a
+          Chromium-based browser with hardware acceleration enabled.
+        </p>
+        <p>
+          <a href="https://github.com/UditAwasthi404/UditAwasthi404">Profile README</a>
+          ·
+          <a href="https://portfolio-uditawasthis-projects.vercel.app">Portfolio</a>
+        </p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
