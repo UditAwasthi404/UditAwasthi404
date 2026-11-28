@@ -1,0 +1,97 @@
+{
+  "githubUsername": "UditAwasthi404",
+  "displayName": "Udit Awasthi",
+  "tagline": "Building things end to end, from UI to models",
+  "bio": "Full-stack developer and B.Tech CSE student at PSIT Kanpur, class of 2029. CGPA 8.9. I build across the stack — web, mobile, backend, and AI/ML.",
+  "education": "BTech CSE (2029) at PSIT Kanpur",
+  "cgpa": "8.9",
+  "openTo": "Looking for paid tech internships and remote junior roles.",
+  "email": "uditawasthi19jan@gmail.com",
+  "portfolioUrl": "https://portfolio-uditawasthis-projects.vercel.app",
+  "linkedinUrl": "https://www.linkedin.com/in/udit-awasthi-2b546a380",
+  "gitlabUrl": "https://gitlab.com/UditAwasthi",
+  "xUrl": "https://x.com/udit_awasthi",
+  "pagesUrl": "https://uditawasthi404.github.io/UditAwasthi404/",
+  "repoUrl": "https://github.com/UditAwasthi404/UditAwasthi404",
+  "assetsBaseUrl": "https://raw.githubusercontent.com/UditAwasthi404/UditAwasthi404/assets",
+  "viteBasePath": "/UditAwasthi404/",
+  "seed": 4042029,
+  "loopSeconds": 6,
+  "captureFrames": 180,
+  "captureFps": 30,
+  "defaultInstanceCount": 1000000,
+  "mobileInstanceFloor": 300000,
+  "captureDefaultCount": 250000,
+  "flagshipRepos": [
+    {
+      "name": "AgentOS",
+      "repo": "DeadLettersBot",
+      "url": "https://github.com/UditAwasthi404/DeadLettersBot",
+      "blurb": "Self-hosted desktop preview where each AI agent gets its own VM and browser."
+    },
+    {
+      "name": "Kairos",
+      "repo": "Kairos",
+      "url": "https://github.com/UditAwasthi404/Kairos",
+      "blurb": "Personal memory app in Expo / React Native — notes, files, images, voice, natural-language search."
+    },
+    {
+      "name": "ShelfSense",
+      "repo": "XYZ",
+      "url": "https://github.com/UditAwasthi404/XYZ",
+      "blurb": "YOLOv8 shelf auditing against planograms with a live FastAPI dashboard."
+    },
+    {
+      "name": "LiveScope",
+      "repo": "LiveScope",
+      "url": "https://github.com/UditAwasthi404/LiveScope",
+      "blurb": "AI-native reliability stack: observe, reproduce, fix, verify."
+    },
+    {
+      "name": "TinyRedis",
+      "repo": "myRedis",
+      "url": "https://github.com/UditAwasthi404/myRedis",
+      "blurb": "Redis-inspired in-memory database and cache, written in Rust."
+    },
+    {
+      "name": "Zynon",
+      "repo": "zynonfinal",
+      "url": "https://github.com/UditAwasthi404/zynonfinal",
+      "blurb": "Social product around communities and identity — Next.js, Expo, NestJS."
+    },
+    {
+      "name": "FeedRankAI",
+      "repo": "FeedRankAi",
+      "url": "https://github.com/UditAwasthi404/FeedRankAi",
+      "blurb": "Train, benchmark, and serve feed-ranking models."
+    },
+    {
+      "name": "Border Intruder Alert",
+      "repo": "Protech",
+      "url": "https://github.com/UditAwasthi404/Protech",
+      "blurb": "TechExpo and ProTech finalist — border intrusion detection system."
+    },
+    {
+      "name": "Pylotix",
+      "repo": "Pylotix",
+      "url": "https://github.com/UditAwasthi404/Pylotix",
+      "blurb": "Python systems and tooling experiments."
+    }
+  ],
+  "skills": [
+    "React",
+    "Next.js",
+    "React Native",
+    "Expo",
+    "Node.js",
+    "NestJS",
+    "TypeScript",
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "Prisma",
+    "Docker",
+    "Rust",
+    "PyTorch"
+  ]
+}
