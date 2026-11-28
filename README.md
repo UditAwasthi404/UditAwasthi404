@@ -1,11 +1,8 @@
 <div align="left">
   <h1>Udit Awasthi</h1>
   <p>
-    B.Tech CSE student at <strong>PSIT Kanpur</strong>, class of 2029.<br/>
-    I build full-stack systems and AI agents that can actually get work done.
-  </p>
-  <p>
-    <strong>Currently building <a href="https://github.com/UditAwasthi404/DeadLettersBot">AgentOS</a></strong> — a self-hosted desktop preview where each AI agent gets its own virtual machine and a real browser.
+    Full-stack developer and B.Tech CSE student at <strong>PSIT Kanpur</strong>, class of 2029.<br/>
+    I build across the stack — web, mobile, backend, and AI/ML.
   </p>
   <p>
     <a href="https://portfolio-uditawasthis-projects.vercel.app"><img src="https://img.shields.io/badge/Portfolio-0B0C10?style=flat-square&logo=vercel&logoColor=B6F25C" alt="Portfolio" /></a>
@@ -18,43 +15,66 @@
 
 ---
 
-## Now
+## What I build
 
-Working on **AgentOS** (preview, not a launched product): a multi-bot runtime with scoped memory, human approvals, skills, routines, and a Docker-backed browser VM you can watch or take over.
+**Frontend.** Web apps in React and Next.js, including [Zynon](https://portfolio-uditawasthis-projects.vercel.app), a social product built around communities and identity, and my [portfolio](https://portfolio-uditawasthis-projects.vercel.app).
 
-Also building **Kairos**, a personal memory app — capture notes, files, images, and voice, then ask in plain language.
+**Mobile.** [Kairos](https://github.com/UditAwasthi404/Kairos), a personal memory app in Expo / React Native — capture notes, files, images, and voice, then search and ask in plain language. Zynon also has a React Native client.
 
----
+**Backend & systems.** APIs and services in NestJS, Node, and FastAPI. [TinyRedis](https://portfolio-uditawasthis-projects.vercel.app) is a Redis-inspired in-memory database and cache, written in Rust. [LiveScope](https://portfolio-uditawasthis-projects.vercel.app) is an AI-native reliability stack: observe, reproduce, fix, verify.
 
-## Projects
+**AI/ML.** [ShelfSense](https://portfolio-uditawasthis-projects.vercel.app) — YOLOv8 shelf auditing against planograms, with a live FastAPI dashboard. [FeedRankAI](https://portfolio-uditawasthis-projects.vercel.app) — train, benchmark, and serve feed-ranking models. The Border Intruder Alert System was a TechExpo and ProTech finalist.
 
-Public GitHub repos only, with a portfolio link where the code is not on this account yet.
-
-| Project | What it is |
-| --- | --- |
-| [AgentOS](https://github.com/UditAwasthi404/DeadLettersBot) | Self-hosted desktop preview where AI agents each get their own VM and browser |
-| [Kairos](https://github.com/UditAwasthi404/Kairos) | Personal memory app — capture anything, then search and ask in plain language |
-| [Zynon](https://portfolio-uditawasthis-projects.vercel.app) | Social product built around communities and identity |
-| [ShelfSense](https://portfolio-uditawasthis-projects.vercel.app) | YOLOv8 shelf auditing against planograms, with a live FastAPI dashboard |
-| [LiveScope](https://portfolio-uditawasthis-projects.vercel.app) | AI-native reliability: observe, reproduce, fix, verify |
-| [TinyRedis](https://portfolio-uditawasthis-projects.vercel.app) | Redis-inspired in-memory database and cache, written in Rust |
-
-More on the [portfolio](https://portfolio-uditawasthis-projects.vercel.app), including FeedRankAI and the Border Intruder Alert System (TechExpo and ProTech finalist).
+I also built [AgentOS](https://github.com/UditAwasthi404/DeadLettersBot), a self-hosted desktop preview where each AI agent gets its own VM and browser. It is a preview, not a launched product.
 
 ---
 
 ## Tech
 
+**Frontend**
+<br/>
 <img src="https://img.shields.io/badge/TypeScript-0B0C10?style=flat-square&logo=typescript&logoColor=B6F25C" alt="TypeScript" />
-<img src="https://img.shields.io/badge/Python-0B0C10?style=flat-square&logo=python&logoColor=B6F25C" alt="Python" />
-<img src="https://img.shields.io/badge/Docker-0B0C10?style=flat-square&logo=docker&logoColor=B6F25C" alt="Docker" />
-<img src="https://img.shields.io/badge/PostgreSQL-0B0C10?style=flat-square&logo=postgresql&logoColor=B6F25C" alt="PostgreSQL" />
+<img src="https://img.shields.io/badge/JavaScript-0B0C10?style=flat-square&logo=javascript&logoColor=B6F25C" alt="JavaScript" />
+<img src="https://img.shields.io/badge/React-0B0C10?style=flat-square&logo=react&logoColor=B6F25C" alt="React" />
+<img src="https://img.shields.io/badge/Next.js-0B0C10?style=flat-square&logo=nextdotjs&logoColor=F4F1EA" alt="Next.js" />
+
+**Mobile**
 <br/>
 <img src="https://img.shields.io/badge/React_Native-0B0C10?style=flat-square&logo=react&logoColor=B6F25C" alt="React Native" />
 <img src="https://img.shields.io/badge/Expo-0B0C10?style=flat-square&logo=expo&logoColor=B6F25C" alt="Expo" />
-<img src="https://img.shields.io/badge/Next.js-0B0C10?style=flat-square&logo=nextdotjs&logoColor=F4F1EA" alt="Next.js" />
+
+**Backend & systems**
+<br/>
+<img src="https://img.shields.io/badge/Node.js-0B0C10?style=flat-square&logo=nodedotjs&logoColor=B6F25C" alt="Node.js" />
 <img src="https://img.shields.io/badge/NestJS-0B0C10?style=flat-square&logo=nestjs&logoColor=B6F25C" alt="NestJS" />
+<img src="https://img.shields.io/badge/PostgreSQL-0B0C10?style=flat-square&logo=postgresql&logoColor=B6F25C" alt="PostgreSQL" />
+<img src="https://img.shields.io/badge/Docker-0B0C10?style=flat-square&logo=docker&logoColor=B6F25C" alt="Docker" />
+<img src="https://img.shields.io/badge/Rust-0B0C10?style=flat-square&logo=rust&logoColor=B6F25C" alt="Rust" />
+
+**AI/ML**
+<br/>
+<img src="https://img.shields.io/badge/Python-0B0C10?style=flat-square&logo=python&logoColor=B6F25C" alt="Python" />
 <img src="https://img.shields.io/badge/FastAPI-0B0C10?style=flat-square&logo=fastapi&logoColor=B6F25C" alt="FastAPI" />
+<img src="https://img.shields.io/badge/OpenCV-0B0C10?style=flat-square&logo=opencv&logoColor=B6F25C" alt="OpenCV" />
+<img src="https://img.shields.io/badge/YOLOv8-0B0C10?style=flat-square&logoColor=B6F25C" alt="YOLOv8" />
+
+---
+
+## Projects
+
+Public GitHub links where the repo is public; otherwise the [portfolio](https://portfolio-uditawasthis-projects.vercel.app).
+
+| Project | Layer | What it is |
+| --- | --- | --- |
+| [Zynon](https://portfolio-uditawasthis-projects.vercel.app) | Web, mobile, backend | Social product built around communities and identity |
+| [Kairos](https://github.com/UditAwasthi404/Kairos) | Mobile, backend | Personal memory app — capture anything, then search and ask in plain language |
+| [TinyRedis](https://portfolio-uditawasthis-projects.vercel.app) | Backend & systems | Redis-inspired in-memory database and cache, written in Rust |
+| [LiveScope](https://portfolio-uditawasthis-projects.vercel.app) | Backend & systems | AI-native reliability: observe, reproduce, fix, verify |
+| [ShelfSense](https://portfolio-uditawasthis-projects.vercel.app) | AI/ML | YOLOv8 shelf auditing against planograms, with a live FastAPI dashboard |
+| [FeedRankAI](https://portfolio-uditawasthis-projects.vercel.app) | AI/ML | Train, benchmark, and serve feed-ranking models |
+| [AgentOS](https://github.com/UditAwasthi404/DeadLettersBot) | Agents | Self-hosted desktop preview where AI agents each get their own VM and browser |
+
+The Border Intruder Alert System (TechExpo and ProTech finalist) is also on the [portfolio](https://portfolio-uditawasthis-projects.vercel.app).
 
 ---
 
