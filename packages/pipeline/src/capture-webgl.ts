@@ -18,7 +18,7 @@ import { startStaticServer } from "./serve-static";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "../../..");
 const SCENE_DIST = resolve(ROOT, "packages/scene/dist");
-const OUT_DIR = resolve(ROOT, "dist-assets");
+const OUT_DIR = resolve(ROOT, "profile");
 const TMP = resolve(ROOT, ".tmp-frames");
 const FRAMES = profileConfig.captureFrames;
 const FPS = profileConfig.captureFps;
@@ -46,7 +46,9 @@ function encodeWebp(
       "-lossless",
       "0",
       "-compression_level",
-      "5",
+      "6",
+      "-preset",
+      "picture",
       "-q:v",
       String(q),
       "-loop",
@@ -61,10 +63,11 @@ function encodeWebp(
 
 function fitUnderBudget(pattern: string, outFile: string, budgetBytes: number): void {
   const attempts: Array<{ q: number; width: number }> = [
-    { q: 75, width: 1200 },
-    { q: 68, width: 1200 },
-    { q: 62, width: 1080 },
-    { q: 55, width: 960 },
+    { q: 80, width: 1280 },
+    { q: 72, width: 1280 },
+    { q: 65, width: 1200 },
+    { q: 58, width: 1080 },
+    { q: 50, width: 960 },
   ];
   for (const attempt of attempts) {
     encodeWebp(pattern, outFile, attempt.q, attempt.width);
@@ -106,7 +109,7 @@ async function main(): Promise<void> {
   try {
     const page = await browser.newPage({
       viewport: { width: 1280, height: 640 },
-      deviceScaleFactor: 1.5,
+      deviceScaleFactor: Number(process.env.CAPTURE_DPR || 1.5),
     });
 
     const target = `${url}/?mode=capture&count=${CAPTURE_COUNT}`;
@@ -133,19 +136,14 @@ async function main(): Promise<void> {
       }
     }
 
-    // Poster from frame 0
+    // Poster (frame 0, downscaled PNG) for <picture> fallback + OpenGraph image
     const posterSrc = join(TMP, "frame_000.png");
-    copyFileSync(posterSrc, join(OUT_DIR, "hero-poster.png"));
-    // Also drop a copy into scene public for OG / fallback
-    const scenePublic = resolve(ROOT, "packages/scene/public/og-poster.png");
-    copyFileSync(posterSrc, scenePublic);
-    const docsFallback = resolve(ROOT, "docs/hero-fallback.png");
-    mkdirSync(dirname(docsFallback), { recursive: true });
-    copyFileSync(posterSrc, docsFallback);
+    const poster = join(OUT_DIR, "hero-poster.png");
+    execFileSync("ffmpeg", ["-y", "-i", posterSrc, "-vf", "scale=1280:-1:flags=lanczos", poster], { stdio: "inherit" });
+    copyFileSync(poster, resolve(ROOT, "packages/scene/public/og-poster.png"));
 
     const pattern = join(TMP, "frame_%03d.png");
-    fitUnderBudget(pattern, join(OUT_DIR, "hero-3d.webp"), 4.5 * 1024 * 1024);
-    encodeWebp(pattern, join(OUT_DIR, "hero-3d-lite.webp"), 50, 960);
+    fitUnderBudget(pattern, join(OUT_DIR, "hero.webp"), 4.8 * 1024 * 1024);
 
     console.log("Capture complete:", readdirSync(OUT_DIR).join(", "));
   } finally {

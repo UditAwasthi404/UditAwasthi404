@@ -1,81 +1,68 @@
 {
   "githubUsername": "UditAwasthi404",
   "displayName": "Udit Awasthi",
-  "tagline": "Building things end to end, from UI to models",
-  "bio": "Full-stack developer and B.Tech CSE student at PSIT Kanpur, class of 2029. CGPA 8.9. I build across the stack — web, mobile, backend, and AI/ML.",
+  "tagline": "I build the whole thing \u2014 pixels, APIs, models.",
+  "bio": "Full-stack dev who ships across web, mobile, backend and AI/ML. B.Tech CSE at PSIT Kanpur ('29), CGPA 8.9.",
   "education": "BTech CSE (2029) at PSIT Kanpur",
   "cgpa": "8.9",
   "openTo": "Looking for paid tech internships and remote junior roles.",
   "email": "uditawasthi19jan@gmail.com",
-  "portfolioUrl": "https://portfolio-uditawasthis-projects.vercel.app",
+  "portfolioUrl": "https://udit-awasthi-portfolio.vercel.app",
   "linkedinUrl": "https://www.linkedin.com/in/udit-awasthi-2b546a380",
   "gitlabUrl": "https://gitlab.com/UditAwasthi",
   "xUrl": "https://x.com/udit_awasthi",
   "pagesUrl": "https://uditawasthi404.github.io/UditAwasthi404/",
   "repoUrl": "https://github.com/UditAwasthi404/UditAwasthi404",
-  "assetsBaseUrl": "https://raw.githubusercontent.com/UditAwasthi404/UditAwasthi404/assets",
   "viteBasePath": "/UditAwasthi404/",
   "seed": 4042029,
-  "loopSeconds": 6,
-  "captureFrames": 180,
-  "captureFps": 30,
-  "defaultInstanceCount": 1000000,
-  "mobileInstanceFloor": 300000,
-  "captureDefaultCount": 250000,
+  "loopSeconds": 8,
+  "captureFrames": 160,
+  "captureFps": 20,
+  "defaultInstanceCount": 600000,
+  "mobileInstanceFloor": 140000,
+  "captureDefaultCount": 450000,
   "flagshipRepos": [
     {
-      "name": "AgentOS",
+      "name": "AgentOS (preview)",
       "repo": "DeadLettersBot",
       "url": "https://github.com/UditAwasthi404/DeadLettersBot",
-      "blurb": "Self-hosted desktop preview where each AI agent gets its own VM and browser."
+      "blurb": "Self-hosted desktop preview where every AI agent gets its own VM and browser.",
+      "color": "#a78bfa"
     },
     {
       "name": "Kairos",
       "repo": "Kairos",
       "url": "https://github.com/UditAwasthi404/Kairos",
-      "blurb": "Personal memory app in Expo / React Native — notes, files, images, voice, natural-language search."
-    },
-    {
-      "name": "ShelfSense",
-      "repo": "XYZ",
-      "url": "https://github.com/UditAwasthi404/XYZ",
-      "blurb": "YOLOv8 shelf auditing against planograms with a live FastAPI dashboard."
+      "blurb": "Personal memory app in Expo / React Native: capture notes, files, images and voice, then just ask.",
+      "color": "#22d3ee"
     },
     {
       "name": "LiveScope",
       "repo": "LiveScope",
       "url": "https://github.com/UditAwasthi404/LiveScope",
-      "blurb": "AI-native reliability stack: observe, reproduce, fix, verify."
+      "blurb": "AI-native reliability stack: observe, reproduce, fix, verify.",
+      "color": "#f472b6"
     },
     {
       "name": "TinyRedis",
       "repo": "myRedis",
       "url": "https://github.com/UditAwasthi404/myRedis",
-      "blurb": "Redis-inspired in-memory database and cache, written in Rust."
+      "blurb": "Redis-inspired in-memory database and cache, written in Rust.",
+      "color": "#fb923c"
     },
     {
       "name": "Zynon",
       "repo": "zynonfinal",
       "url": "https://github.com/UditAwasthi404/zynonfinal",
-      "blurb": "Social product around communities and identity — Next.js, Expo, NestJS."
+      "blurb": "Social product around communities and identity: Next.js, Expo, NestJS.",
+      "color": "#34d399"
     },
     {
-      "name": "FeedRankAI",
-      "repo": "FeedRankAi",
-      "url": "https://github.com/UditAwasthi404/FeedRankAi",
-      "blurb": "Train, benchmark, and serve feed-ranking models."
-    },
-    {
-      "name": "Border Intruder Alert",
-      "repo": "Protech",
-      "url": "https://github.com/UditAwasthi404/Protech",
-      "blurb": "TechExpo and ProTech finalist — border intrusion detection system."
-    },
-    {
-      "name": "Pylotix",
-      "repo": "Pylotix",
-      "url": "https://github.com/UditAwasthi404/Pylotix",
-      "blurb": "Python systems and tooling experiments."
+      "name": "ShelfSense",
+      "repo": "XYZ",
+      "url": "https://github.com/UditAwasthi404/XYZ",
+      "blurb": "YOLOv8 shelf auditing against planograms with a live FastAPI dashboard.",
+      "color": "#facc15"
     }
   ],
   "skills": [
@@ -93,5 +80,26 @@
     "Docker",
     "Rust",
     "PyTorch"
+  ],
+  "cardsBaseUrl": "https://raw.githubusercontent.com/UditAwasthi404/UditAwasthi404/assets",
+  "moreRepos": [
+    {
+      "name": "FeedRankAI",
+      "repo": "FeedRankAi",
+      "url": "https://github.com/UditAwasthi404/FeedRankAi",
+      "blurb": "Train, benchmark, and serve feed-ranking models."
+    },
+    {
+      "name": "Border Intruder Alert",
+      "repo": "Protech",
+      "url": "https://github.com/UditAwasthi404/Protech",
+      "blurb": "TechExpo and ProTech finalist: border intrusion detection."
+    },
+    {
+      "name": "Pylotix",
+      "repo": "Pylotix",
+      "url": "https://github.com/UditAwasthi404/Pylotix",
+      "blurb": "Python systems and tooling experiments."
+    }
   ]
 }
