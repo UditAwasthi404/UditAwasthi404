@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://uditawasthi404.github.io/UditAwasthi404/">
-  <img src="profile/hero.webp" width="100%" alt="Udit Awasthi — animated 3D profile: a particle galaxy, a skyline built from real GitHub contributions, and glowing project beacons. Click to enter the interactive 3D world." />
+  <img src="https://uditawasthi404.github.io/UditAwasthi404/profile/hero.webp" width="100%" alt="Udit Awasthi — animated 3D profile: a particle galaxy, a skyline built from real GitHub contributions, and glowing project beacons. Click to enter the interactive 3D world." />
 </a>
 
 <p>
@@ -21,8 +21,8 @@ I build the whole thing — pixels, APIs, models. Full-stack across **web, mobil
 B.Tech CSE at **PSIT Kanpur** ('29) · CGPA **8.9** · open to **paid internships** and **remote junior roles**. Portfolio → **[udit-awasthi-portfolio.vercel.app](https://udit-awasthi-portfolio.vercel.app)**
 
 <div align="center">
-  <img src="profile/telemetry.svg" width="100%" alt="GitHub telemetry: contributions in the last year, longest and current streak, peak day, public repos, 90-day activity" />
-  <img src="profile/skyline.svg" width="100%" alt="Isometric 3D skyline of the last year of GitHub contributions" />
+  <img src="https://uditawasthi404.github.io/UditAwasthi404/profile/telemetry.svg" width="100%" alt="GitHub telemetry: contributions in the last year, longest and current streak, peak day, public repos, 90-day activity" />
+  <img src="https://uditawasthi404.github.io/UditAwasthi404/profile/skyline.svg" width="100%" alt="Isometric 3D skyline of the last year of GitHub contributions" />
 </div>
 
 ### what i've been shipping
@@ -41,7 +41,7 @@ B.Tech CSE at **PSIT Kanpur** ('29) · CGPA **8.9** · open to **paid internship
 ### stack
 
 <div align="center">
-  <img src="profile/stack.svg" width="100%" alt="Stack matrix: language split across public repos, plus tools for web, mobile, backend and AI/ML" />
+  <img src="https://uditawasthi404.github.io/UditAwasthi404/profile/stack.svg" width="100%" alt="Stack matrix: language split across public repos, plus tools for web, mobile, backend and AI/ML" />
   <br/><br/>
   <img src="https://skillicons.dev/icons?i=react,nextjs,ts,threejs,nodejs,nestjs,python,fastapi,postgres,prisma,docker,rust,pytorch,kotlin&theme=dark" alt="Skill icons" />
 </div>
@@ -49,9 +49,9 @@ B.Tech CSE at **PSIT Kanpur** ('29) · CGPA **8.9** · open to **paid internship
 <div align="center">
   <br/>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/UditAwasthi404/UditAwasthi404/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/UditAwasthi404/UditAwasthi404/output/github-contribution-grid-snake.svg" />
-    <img alt="Contribution snake" src="https://raw.githubusercontent.com/UditAwasthi404/UditAwasthi404/output/github-contribution-grid-snake-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://uditawasthi404.github.io/UditAwasthi404/profile/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://uditawasthi404.github.io/UditAwasthi404/profile/github-contribution-grid-snake.svg" />
+    <img alt="Contribution snake" src="https://uditawasthi404.github.io/UditAwasthi404/profile/github-contribution-grid-snake-dark.svg" width="100%" />
   </picture>
 </div>
 

@@ -16,8 +16,8 @@
   "viteBasePath": "/UditAwasthi404/",
   "seed": 4042029,
   "loopSeconds": 8,
-  "captureFrames": 160,
-  "captureFps": 20,
+  "captureFrames": 120,
+  "captureFps": 15,
   "defaultInstanceCount": 600000,
   "mobileInstanceFloor": 140000,
   "captureDefaultCount": 450000,
@@ -101,5 +101,6 @@
       "url": "https://github.com/UditAwasthi404/Pylotix",
       "blurb": "Python systems and tooling experiments."
     }
-  ]
+  ],
+  "mediaBaseUrl": "https://uditawasthi404.github.io/UditAwasthi404/profile"
 }
