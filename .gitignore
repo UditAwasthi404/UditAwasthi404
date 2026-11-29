@@ -17,3 +17,4 @@ test-results/
 packages/scene/dist/
 packages/pipeline/dist/
 .pnpm-store/
+profile/.frames/

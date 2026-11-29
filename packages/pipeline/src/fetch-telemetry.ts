@@ -78,8 +78,8 @@ function buildMockPinned(): PinnedRepo[] {
     name: r.repo,
     description: r.blurb,
     url: r.url,
-    stargazerCount: [42, 18, 31, 12, 27, 9][i] ?? 5,
-    forkCount: [6, 2, 4, 1, 3, 1][i] ?? 1,
+    stargazerCount: 0,
+    forkCount: 0,
     primaryLanguage: [
       { name: "TypeScript", color: "#3178c6" },
       { name: "TypeScript", color: "#3178c6" },
@@ -88,7 +88,7 @@ function buildMockPinned(): PinnedRepo[] {
       { name: "Rust", color: "#dea584" },
       { name: "TypeScript", color: "#3178c6" },
     ][i]!,
-    commitCount: [420, 310, 280, 190, 150, 220][i] ?? 100,
+    commitCount: 0,
   }));
 }
 
@@ -270,11 +270,153 @@ async function fetchLive(token: string, username: string): Promise<TelemetryPayl
   };
 }
 
+const UA = { "User-Agent": "uditawasthi404-spatial-profile", Accept: "application/vnd.github+json" };
+
+function restHeaders(token?: string): Record<string, string> {
+  return token ? { ...UA, Authorization: `Bearer ${token}` } : { ...UA };
+}
+
+/** Parse the public contributions calendar HTML (no token needed). Exported for tests. */
+export function parseContributionsHtml(html: string): TelemetryPayload["contributions"] {
+  const cells = new Map<string, { date: string; level: number }>();
+  const cellRe = /<td[^>]*data-date="(\d{4}-\d{2}-\d{2})"[^>]*id="([^"]+)"[^>]*data-level="(\d)"[^>]*>/g;
+  const cellRe2 = /<td[^>]*id="([^"]+)"[^>]*data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="(\d)"[^>]*>/g;
+  let m: RegExpExecArray | null;
+  while ((m = cellRe.exec(html))) cells.set(m[2]!, { date: m[1]!, level: Number(m[3]) });
+  while ((m = cellRe2.exec(html))) cells.set(m[1]!, { date: m[2]!, level: Number(m[3]) });
+  const counts = new Map<string, number>();
+  const tipRe = /<tool-tip[^>]*for="([^"]+)"[^>]*>\s*([^<]*)</g;
+  while ((m = tipRe.exec(html))) {
+    const n = /^(\d[\d,]*) contribution/.exec(m[2]!.trim());
+    counts.set(m[1]!, n ? Number(n[1]!.replace(/,/g, "")) : 0);
+  }
+  const palette = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"];
+  const days = [...cells.entries()]
+    .map(([id, c]) => ({
+      date: c.date,
+      contributionCount: counts.get(id) ?? (c.level > 0 ? c.level : 0),
+      weekday: new Date(`${c.date}T00:00:00Z`).getUTCDay(),
+      color: palette[c.level] ?? palette[0]!,
+    }))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const weeks: TelemetryPayload["contributions"]["weeks"] = [];
+  let current: TelemetryPayload["contributions"]["weeks"][number] | null = null;
+  for (const d of days) {
+    if (!current || d.weekday === 0) {
+      current = { contributionDays: [] };
+      weeks.push(current);
+    }
+    current.contributionDays.push(d);
+  }
+  const totalContributions = days.reduce((a, d) => a + d.contributionCount, 0);
+  return { totalContributions, weeks };
+}
+
+interface RestRepo {
+  name: string;
+  description: string | null;
+  html_url: string;
+  stargazers_count: number;
+  forks_count: number;
+  language: string | null;
+  fork: boolean;
+  pushed_at: string;
+}
+
+const LANG_COLORS: Record<string, string> = {
+  TypeScript: "#3178c6",
+  JavaScript: "#f1e05a",
+  Python: "#3572A5",
+  Rust: "#dea584",
+  CSS: "#663399",
+  HTML: "#e34c26",
+  Shell: "#89e051",
+  Dockerfile: "#384d54",
+  Kotlin: "#A97BFF",
+  Swift: "#F05138",
+  Go: "#00ADD8",
+  "Jupyter Notebook": "#DA5B0B",
+  PLpgSQL: "#336790",
+};
+
+async function fetchJson<T>(url: string, token?: string): Promise<T> {
+  const res = await fetch(url, { headers: restHeaders(token) });
+  if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
+  return (await res.json()) as T;
+}
+
+/** Public path: contributions HTML + REST repos/languages. Works without a token. */
+async function fetchPublic(username: string, token?: string): Promise<TelemetryPayload> {
+  const htmlRes = await fetch(`https://github.com/users/${username}/contributions`, {
+    headers: { "User-Agent": UA["User-Agent"] },
+  });
+  if (!htmlRes.ok) throw new Error(`contributions HTML ${htmlRes.status}`);
+  const contributions = parseContributionsHtml(await htmlRes.text());
+  if (!contributions.weeks.length) throw new Error("contributions HTML parse produced no days");
+
+  const user = await fetchJson<{ name: string | null; public_repos: number; followers: number }>(
+    `https://api.github.com/users/${username}`,
+    token,
+  );
+  const repos = await fetchJson<RestRepo[]>(
+    `https://api.github.com/users/${username}/repos?per_page=100&sort=pushed`,
+    token,
+  );
+  const own = repos.filter((r) => !r.fork);
+
+  const langBytes = new Map<string, number>();
+  for (const r of own) {
+    try {
+      const langs = await fetchJson<Record<string, number>>(
+        `https://api.github.com/repos/${username}/${r.name}/languages`,
+        token,
+      );
+      for (const [k, v] of Object.entries(langs)) langBytes.set(k, (langBytes.get(k) ?? 0) + v);
+    } catch (err) {
+      console.warn(`languages for ${r.name} failed:`, (err as Error).message);
+    }
+  }
+  const languages: LanguageStat[] = [...langBytes.entries()]
+    .map(([name, bytes]) => ({ name, color: LANG_COLORS[name] ?? "#a1a1aa", bytes, fraction: 0 }))
+    .sort((a, b) => b.bytes - a.bytes)
+    .slice(0, 6);
+  const sum = languages.reduce((a, b) => a + b.bytes, 0) || 1;
+  for (const l of languages) l.fraction = l.bytes / sum;
+
+  const byName = new Map(own.map((r) => [r.name.toLowerCase(), r]));
+  const pinnedRepos: PinnedRepo[] = profileConfig.flagshipRepos.map((f) => {
+    const r = byName.get(f.repo.toLowerCase());
+    const lang = r?.language ?? null;
+    return {
+      name: f.repo,
+      description: r?.description || f.blurb,
+      url: f.url,
+      stargazerCount: r?.stargazers_count ?? 0,
+      forkCount: r?.forks_count ?? 0,
+      primaryLanguage: lang ? { name: lang, color: LANG_COLORS[lang] ?? "#a1a1aa" } : null,
+      commitCount: 0,
+    };
+  });
+
+  return {
+    generatedAt: new Date().toISOString(),
+    source: "live",
+    username,
+    displayName: user.name || profileConfig.displayName,
+    publicRepos: user.public_repos,
+    followers: user.followers,
+    contributions,
+    pinnedRepos,
+    languages,
+    stats: computeStats(flattenDays(contributions.weeks)),
+  };
+}
+
 function loadFixture(): TelemetryPayload | null {
   if (!existsSync(FIXTURE)) return null;
   try {
     const raw = JSON.parse(readFileSync(FIXTURE, "utf8")) as unknown;
-    if (isTelemetryPayload(raw)) return { ...raw, source: "fixture" };
+    if (isTelemetryPayload(raw)) return { ...raw, source: raw.source === "mock" ? "mock" : "fixture" };
   } catch {
     return null;
   }
@@ -290,28 +432,46 @@ function writeTelemetry(payload: TelemetryPayload): void {
 async function main(): Promise<void> {
   const mock = process.argv.includes("--mock");
   const username = process.env.GITHUB_USERNAME || profileConfig.githubUsername;
-  const token = process.env.GH_PAT || process.env.GITHUB_TOKEN;
+  const token = process.env.GH_PAT || process.env.GITHUB_TOKEN || undefined;
 
-  if (mock || !token) {
-    if (!mock && !token) {
-      console.warn("No GITHUB_TOKEN/GH_PAT — generating mock telemetry.");
-    }
+  if (mock) {
     writeTelemetry(generateMockTelemetry());
     return;
   }
 
+  // 1) Public scrape + REST (real numbers, no special scopes)
   try {
-    const live = await fetchLive(token, username);
-    if (live.contributions.totalContributions === 0 && live.pinnedRepos.length === 0) {
-      console.warn("Live payload empty — falling back to fixture/mock.");
-      writeTelemetry(loadFixture() ?? generateMockTelemetry());
-      return;
+    const pub = await fetchPublic(username, token);
+    // Enrich with GraphQL calendar when a token is available (includes private counts if PAT allows)
+    if (token) {
+      try {
+        const live = await fetchLive(token, username);
+        if (live.contributions.totalContributions >= pub.contributions.totalContributions) {
+          pub.contributions = live.contributions;
+          pub.stats = live.stats;
+        }
+      } catch (err) {
+        console.warn("GraphQL enrich skipped:", (err as Error).message);
+      }
     }
-    writeTelemetry(live);
+    writeTelemetry(pub);
+    return;
   } catch (err) {
-    console.warn("Live fetch failed — falling back to fixture/mock:", err);
-    writeTelemetry(loadFixture() ?? generateMockTelemetry());
+    console.warn("Public fetch failed:", (err as Error).message);
   }
+
+  // 2) GraphQL only
+  if (token) {
+    try {
+      writeTelemetry(await fetchLive(token, username));
+      return;
+    } catch (err) {
+      console.warn("GraphQL fetch failed:", (err as Error).message);
+    }
+  }
+
+  // 3) Committed fixture, then mock
+  writeTelemetry(loadFixture() ?? generateMockTelemetry());
 }
 
 const isDirect =

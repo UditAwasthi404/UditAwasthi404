@@ -2,18 +2,24 @@ name: Update 3D Profile
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "17 */12 * * *"
   push:
     branches: [main]
     paths:
       - "packages/**"
       - "profile.config.json"
+      - "pnpm-lock.yaml"
       - ".github/workflows/update-3d-profile.yml"
   workflow_dispatch:
+    inputs:
+      recapture:
+        description: "Re-render the animated README hero (slow, ~3 min on CPU)"
+        type: boolean
+        default: false
 
 concurrency:
   group: update-3d-profile
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -21,21 +27,19 @@ permissions:
   id-token: write
 
 jobs:
-  build-and-publish:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
+      # Version comes from package.json "packageManager" (pnpm@9.15.0).
+      # Passing `version:` here as well is what broke run #46220399267.
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 9
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -43,12 +47,7 @@ jobs:
           node-version: 22
           cache: pnpm
 
-      - name: Install ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
-
       - name: Install dependencies
-        env:
-          CI: true
         run: pnpm install --frozen-lockfile
 
       - name: Unit tests
@@ -57,80 +56,59 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
-      - name: Cache Playwright browsers
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
-
-      - name: Install Playwright Chromium
-        run: pnpm --filter pipeline exec playwright install --with-deps chromium
-
-      - name: Fetch telemetry
+      - name: Fetch telemetry (public GitHub data, falls back to committed fixture)
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_PAT: ${{ secrets.GH_PAT }}
-          GITHUB_USERNAME: UditAwasthi404
+          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
         run: pnpm --filter pipeline fetch-telemetry
 
-      - name: Build scene
+      - name: Generate README stat cards
+        run: pnpm --filter pipeline generate-svgs
+
+      - name: Build 3D scene
         env:
-          VITE_BASE_PATH: /UditAwasthi404/
+          VITE_BASE_PATH: /${{ github.event.repository.name }}/
         run: pnpm --filter scene build
+
+      - name: Re-render animated hero
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.recapture }}
+        env:
+          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pnpm --filter pipeline exec playwright install --with-deps chromium
+          pnpm --filter pipeline capture-webgl
+          cp packages/scene/public/og-poster.png packages/scene/dist/og-poster.png
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: packages/scene/dist
 
+      - name: Commit refreshed cards to main
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile packages/scene/public/data/telemetry.json packages/scene/public/og-poster.png
+          if git diff --cached --quiet; then
+            echo "Cards unchanged."
+            exit 0
+          fi
+          git commit -m "chore(profile): refresh telemetry cards [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
-      - name: Capture WebGL loop
-        env:
-          # SwiftShader is CPU-bound; 250k keeps look dense within the job budget.
-          CAPTURE_COUNT: "250000"
-          VITE_BASE_PATH: /UditAwasthi404/
-        run: pnpm --filter pipeline capture-webgl
-
-      - name: Generate SVG cards
-        run: pnpm --filter pipeline generate-svgs
-
-      - name: Publish assets branch (orphan, hash-skip)
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          if [ ! -d dist-assets ] || [ -z "$(ls -A dist-assets 2>/dev/null)" ]; then
-            echo "dist-assets missing — nothing to publish"
-            exit 1
-          fi
-
-          HASH_FILE=$(mktemp)
-          find dist-assets -type f | sort | xargs -r sha256sum > "$HASH_FILE"
-          NEW_HASH=$(sha256sum "$HASH_FILE" | awk '{print $1}')
-
-          git fetch origin assets --depth=1 2>/dev/null || true
-          OLD_HASH=""
-          if git show origin/assets:.assets-hash 2>/dev/null > /tmp/old-hash; then
-            OLD_HASH=$(cat /tmp/old-hash)
-          fi
-
-          if [ "$NEW_HASH" = "$OLD_HASH" ]; then
-            echo "Assets unchanged — skipping orphan push."
-            exit 0
-          fi
-
-          WORK=$(mktemp -d)
-          cp -R dist-assets/. "$WORK/"
-          echo "$NEW_HASH" > "$WORK/.assets-hash"
-          cd "$WORK"
-          git init
-          git checkout --orphan assets
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "chore: refresh spatial profile assets"
-          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git push -f origin assets

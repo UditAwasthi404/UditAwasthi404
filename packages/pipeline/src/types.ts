@@ -45,6 +45,8 @@ export interface TelemetryPayload {
   source: "live" | "mock" | "fixture";
   username: string;
   displayName: string;
+  publicRepos?: number;
+  followers?: number;
   contributions: ContributionCalendar;
   pinnedRepos: PinnedRepo[];
   languages: LanguageStat[];
