@@ -62,12 +62,12 @@ function encodeWebp(
 }
 
 function fitUnderBudget(pattern: string, outFile: string, budgetBytes: number): void {
+  // Keep well under camo's ~5 MB proxy limit (README images are served through camo).
   const attempts: Array<{ q: number; width: number }> = [
-    { q: 80, width: 1280 },
-    { q: 72, width: 1280 },
-    { q: 65, width: 1200 },
-    { q: 58, width: 1080 },
-    { q: 50, width: 960 },
+    { q: 55, width: 900 },
+    { q: 48, width: 900 },
+    { q: 44, width: 840 },
+    { q: 40, width: 760 },
   ];
   for (const attempt of attempts) {
     encodeWebp(pattern, outFile, attempt.q, attempt.width);
@@ -139,11 +139,11 @@ async function main(): Promise<void> {
     // Poster (frame 0, downscaled PNG) for <picture> fallback + OpenGraph image
     const posterSrc = join(TMP, "frame_000.png");
     const poster = join(OUT_DIR, "hero-poster.png");
-    execFileSync("ffmpeg", ["-y", "-i", posterSrc, "-vf", "scale=1280:-1:flags=lanczos", poster], { stdio: "inherit" });
+    execFileSync("ffmpeg", ["-y", "-i", posterSrc, "-vf", "scale=960:-1:flags=lanczos", poster], { stdio: "inherit" });
     copyFileSync(poster, resolve(ROOT, "packages/scene/public/og-poster.png"));
 
     const pattern = join(TMP, "frame_%03d.png");
-    fitUnderBudget(pattern, join(OUT_DIR, "hero.webp"), 4.8 * 1024 * 1024);
+    fitUnderBudget(pattern, join(OUT_DIR, "hero.webp"), 2.8 * 1024 * 1024);
 
     console.log("Capture complete:", readdirSync(OUT_DIR).join(", "));
   } finally {

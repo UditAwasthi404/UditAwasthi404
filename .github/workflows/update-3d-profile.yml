@@ -80,6 +80,18 @@ jobs:
           pnpm --filter pipeline capture-webgl
           cp packages/scene/public/og-poster.png packages/scene/dist/og-poster.png
 
+      # README images are served from Pages (github.io) so GitHub proxies them through camo.
+      # raw.githubusercontent.com is DNS-blocked on some networks (e.g. several Indian ISPs).
+      - name: Bundle README media into Pages
+        run: |
+          set -euo pipefail
+          mkdir -p packages/scene/dist/profile
+          cp profile/* packages/scene/dist/profile/
+          for f in github-contribution-grid-snake.svg github-contribution-grid-snake-dark.svg; do
+            curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/output/$f" -o "packages/scene/dist/profile/$f" || echo "snake $f not available yet"
+          done
+          ls -la packages/scene/dist/profile
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
