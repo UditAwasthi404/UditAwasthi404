@@ -1,6 +1,6 @@
 # Spatial Profile v2 — spec
 
-Dual-target GitHub profile for `UditAwasthi404/UditAwasthi404`. All personal values live in `profile.config.json` (portfolio: https://udit-awasthi-portfolio.vercel.app).
+Dual-target GitHub profile for `UditAwasthi404/UditAwasthi404`. All personal values live in `profile.config.json` (portfolio: https://portfolio-1vt8.vercel.app).
 
 ## Targets
 

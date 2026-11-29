@@ -6,7 +6,7 @@
 
 <p>
   <a href="https://uditawasthi404.github.io/UditAwasthi404/"><img src="https://img.shields.io/badge/ENTER_THE_3D_WORLD-%E2%86%97-22d3ee?style=for-the-badge&labelColor=07071a" alt="Enter the 3D world" /></a>
-  <a href="https://udit-awasthi-portfolio.vercel.app"><img src="https://img.shields.io/badge/Portfolio-07071a?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
+  <a href="https://portfolio-1vt8.vercel.app"><img src="https://img.shields.io/badge/Portfolio-07071a?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
   <a href="https://www.linkedin.com/in/udit-awasthi-2b546a380"><img src="https://img.shields.io/badge/LinkedIn-07071a?style=for-the-badge&logo=linkedin&logoColor=a78bfa" alt="LinkedIn" /></a>
   <a href="mailto:uditawasthi19jan@gmail.com"><img src="https://img.shields.io/badge/Email-07071a?style=for-the-badge&logo=gmail&logoColor=f472b6" alt="Email" /></a>
   <a href="https://gitlab.com/UditAwasthi"><img src="https://img.shields.io/badge/GitLab-07071a?style=for-the-badge&logo=gitlab&logoColor=fbbf24" alt="GitLab" /></a>
@@ -18,7 +18,7 @@
 
 I build the whole thing — pixels, APIs, models. Full-stack across **web, mobile, backend and AI/ML**: a React/Next.js front end in the morning, a NestJS or FastAPI service after lunch, a Rust cache or a YOLOv8 pipeline by night.
 
-B.Tech CSE at **PSIT Kanpur** ('29) · CGPA **8.9** · open to **paid internships** and **remote junior roles**. Portfolio → **[udit-awasthi-portfolio.vercel.app](https://udit-awasthi-portfolio.vercel.app)**
+B.Tech CSE at **PSIT Kanpur** ('29) · CGPA **8.9** · open to **paid internships** and **remote junior roles**. Portfolio → **[portfolio-1vt8.vercel.app](https://portfolio-1vt8.vercel.app)**
 
 <div align="center">
   <img src="https://uditawasthi404.github.io/UditAwasthi404/profile/telemetry.svg" width="100%" alt="GitHub telemetry: contributions in the last year, longest and current streak, peak day, public repos, 90-day activity" />
